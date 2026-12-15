@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{- $dated := slice }}
+{{- $undated := slice }}
+{{- range .RegularPagesRecursive.ByDate.Reverse }}
+  {{- if .Date.IsZero }}{{ $undated = $undated | append . }}{{ else }}{{ $dated = $dated | append . }}{{ end }}
+{{- end }}
+{{- $position := site.Params.undatedPosition | default "below" }}
+<h1>{{ .Title }}</h1>
+{{- with .Content }}
+{{ . }}
+{{- else }}
+  {{- with .Description }}
+  <p>{{ . }}</p>
+  {{- end }}
+{{- end }}
+{{- if and (eq (len $dated) 0) (eq (len $undated) 0) }}
+<p>{{ i18n "empty" }}{{ if ne .Language.Lang "en" }} <a href="{{ "posts/" | relURL }}" lang="en">{{ i18n "englishArchive" }}</a>{{ end }}</p>
+{{- else }}
+  {{- $paginator := .Paginate $dated }}
+  {{- $above := and (eq $position "above") (eq $paginator.PageNumber 1) }}
+  {{- $below := and (ne $position "above") (ge $paginator.PageNumber $paginator.TotalPages) }}
+  {{ if $above }}{{ partial "undated.html" $undated }}{{ end }}
+  {{ partial "entry-list.html" (dict "pages" $paginator.Pages "format" "2006-01-02") }}
+  {{ partial "pagination.html" . }}
+  {{ if $below }}{{ partial "undated.html" $undated }}{{ end }}
+{{- end }}
+{{ end }}

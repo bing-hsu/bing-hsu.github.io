@@ -1,0 +1,49 @@
+{{ define "main" }}
+{{- $taxonomies := slice }}
+{{- range $name, $terms := site.Taxonomies }}
+  {{- with $.GetTerms $name }}
+    {{- $label := $name | humanize | title }}
+    {{- with site.GetPage (printf "/%s" $name) }}{{ $label = .Title }}{{ end }}
+    {{- $taxonomies = $taxonomies | append (dict "label" $label "terms" .) }}
+  {{- end }}
+{{- end }}
+<article>
+  <header>
+    <h1>{{ with .Params.seriesID }}{{ partial "series-number.html" $ }} — {{ end }}{{ .Title }}{{ if .Draft }} ({{ i18n "draft" }}){{ end }}</h1>
+    {{- if not .Date.IsZero }}
+    <p class="small article-meta">
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ time.Format ":date_long" .Date }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{{ .ReadingTime }} {{ i18n "minutes" }}</span>
+    </p>
+    {{- end }}
+    {{- with .Description }}
+    <p class="article-lead">{{ . }}</p>
+    {{- end }}
+  </header>
+  {{ partial "series-roadmap.html" . }}
+  {{- if gt (len .Fragments.HeadingsMap) 1 }}
+  <details class="article-toc">
+    <summary class="small">{{ i18n "toc" }}</summary>
+    {{ .TableOfContents }}
+  </details>
+  {{- end }}
+  {{- with .Params.tldr }}
+  <aside class="tldr">
+    <strong>{{ i18n "brief" }}</strong>
+    <p>{{ . }}</p>
+  </aside>
+  {{- end }}
+  {{ .Content }}
+  {{- with $taxonomies }}
+  <footer class="small article-taxonomies">
+    {{- range . }}
+    <div>{{ .label }}: {{ range $i, $term := .terms }}{{ if $i }}, {{ end }}<a href="{{ $term.RelPermalink }}">{{ $term.Data.Term }}</a>{{ end }}</div>
+    {{- end }}
+  </footer>
+  {{- end }}
+  {{- if partial "series-context.html" . }}
+  {{ partial "series-navigation.html" . }}
+  {{- end }}
+</article>
+{{ end }}

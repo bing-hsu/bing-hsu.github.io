@@ -185,9 +185,15 @@ other = "In brief"
 other = "Draft"
 
 [older]
-other = "← Older entry"
+other = "Older"
 
 [newer]
+other = "Newer"
+
+[olderEntry]
+other = "← Older entry"
+
+[newerEntry]
 other = "Newer entry →"
 
 [notFound]
@@ -309,3 +315,42 @@ other = "Scroll highlights up"
 
 [highlightNext]
 other = "Scroll highlights down"
+
+[skipToContent]
+other = "Skip to content"
+
+[toggleTheme]
+other = "Toggle theme"
+
+[themeSystem]
+other = "Theme: follow system"
+
+[themeLight]
+other = "Theme: light"
+
+[themeDark]
+other = "Theme: dark"
+
+[undated]
+other = "Undated"
+
+[feed]
+other = "RSS"
+
+[termDescription]
+other = "Everything tagged {{ .Term }} on {{ .Site }}, most recent first."
+
+[taxonomyDescription]
+other = "Every one of the {{ .Taxonomy }} used across {{ .Site }}, with a count of the pages under each."
+
+[notFoundTitle]
+other = "Page not found"
+
+[notFoundBody]
+other = "That page does not exist."
+
+[notFoundHome]
+other = "Back to the home page"
+
+[profilePicture]
+other = "Profile picture"

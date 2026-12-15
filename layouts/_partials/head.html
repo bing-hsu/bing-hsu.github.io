@@ -1,0 +1,45 @@
+{{- $title := .Title -}}
+{{- $description := site.Params.description | default site.Title -}}
+{{- if .IsHome -}}
+  {{- $title = site.Title -}}
+{{- else if eq .Kind "term" -}}
+  {{- $title = .Data.Term -}}
+  {{- $description = i18n "termDescription" (dict "Term" .Data.Term "Site" site.Title) -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $description = i18n "taxonomyDescription" (dict "Taxonomy" (.Title | lower) "Site" site.Title) -}}
+{{- else -}}
+  {{- with .Description }}{{ $description = . }}{{ else }}{{ with .Summary }}{{ $description = . | plainify | truncate 160 }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $description = $description | plainify | chomp -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ with site.Params.strapline }} · {{ . }}{{ end }}{{ else }}{{ $title }} | {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ $description }}">
+{{ with .Params.keywords | default site.Params.keywords }}
+<meta name="keywords" content="{{ if reflect.IsSlice . }}{{ delimit . ", " }}{{ else }}{{ . }}{{ end }}">
+{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{ range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+{{ end }}
+{{ if eq .Kind "404" }}<meta name="robots" content="noindex">{{ end }}
+{{ range .AlternativeOutputFormats }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{ end }}
+{{ with site.Params.favicon }}<link rel="icon" href="{{ . | relURL }}" type="image/svg+xml">{{ end }}
+
+{{ partial "head/social.html" (dict "page" . "title" $title "description" $description) }}
+
+{{ $css := slice (resources.Get "css/main.css") }}
+{{ with resources.Get "css/custom.css" }}{{ $css = $css | append . }}{{ end }}
+{{ $css = $css | resources.Concat "css/main.css" }}
+{{ if hugo.IsProduction }}{{ $css = $css | minify }}{{ end }}
+<style>{{ $css.Content | safeCSS }}</style>
+
+<meta name="theme-color" id="theme-color" content="#FAF7F2">
+{{ with resources.Get "js/theme.js" }}
+  {{ $js := . }}
+  {{ if hugo.IsProduction }}{{ $js = $js | minify }}{{ end }}
+  <script>{{ $js.Content | safeJS }}</script>
+{{ end }}
+{{ if .Params.math }}{{ partial "math.html" . }}{{ end }}

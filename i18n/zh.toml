@@ -185,9 +185,15 @@ other = "简要说明"
 other = "草稿"
 
 [older]
-other = "← 较早的文章"
+other = "较早"
 
 [newer]
+other = "较新"
+
+[olderEntry]
+other = "← 较早的文章"
+
+[newerEntry]
 other = "较新的文章 →"
 
 [notFound]
@@ -309,3 +315,42 @@ other = "向上滚动精选文章"
 
 [highlightNext]
 other = "向下滚动精选文章"
+
+[skipToContent]
+other = "跳至正文"
+
+[toggleTheme]
+other = "切换明暗主题"
+
+[themeSystem]
+other = "主题：跟随系统"
+
+[themeLight]
+other = "主题：浅色"
+
+[themeDark]
+other = "主题：深色"
+
+[undated]
+other = "无日期"
+
+[feed]
+other = "RSS"
+
+[termDescription]
+other = "{{ .Site }} 中所有带有“{{ .Term }}”标签的文章，按时间倒序排列。"
+
+[taxonomyDescription]
+other = "{{ .Site }} 中使用的全部{{ .Taxonomy }}及对应文章数量。"
+
+[notFoundTitle]
+other = "找不到页面"
+
+[notFoundBody]
+other = "这个页面不存在，欢迎返回首页浏览其他文章。"
+
+[notFoundHome]
+other = "返回首页"
+
+[profilePicture]
+other = "头像"

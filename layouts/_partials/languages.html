@@ -1,0 +1,25 @@
+<div class="language-switch small" role="navigation" aria-label="{{ i18n "language" }}">
+{{- $page := . -}}
+{{- range $i, $t := .AllTranslations -}}
+  {{- if $i }}<span class="lang-sep" aria-hidden="true">/</span>{{ end -}}
+  {{- if eq $t.Language.Lang $page.Language.Lang -}}
+  <span class="lang-current" aria-current="true">{{ $t.Language.Label }}</span>
+  {{- else -}}
+  <a href="{{ $t.RelPermalink }}" lang="{{ $t.Language.Locale }}" hreflang="{{ $t.Language.Locale }}">{{ $t.Language.Label }}</a>
+  {{- end -}}
+{{- end -}}
+{{- if not .IsTranslated -}}
+  <span class="lang-sep" aria-hidden="true">/</span>
+  <details class="language-unavailable">
+    <summary>{{ if eq .Language.Lang "en" }}中文{{ else }}English{{ end }}</summary>
+    <div class="language-popover">
+      <p>{{ i18n "untranslated" }}</p>
+      {{- range hugo.Sites -}}
+        {{- if ne .Language.Lang $page.Language.Lang -}}
+      <a href="{{ .Home.RelPermalink }}">{{ i18n "languageHome" }}</a>
+        {{- end -}}
+      {{- end -}}
+    </div>
+  </details>
+{{- end -}}
+</div>

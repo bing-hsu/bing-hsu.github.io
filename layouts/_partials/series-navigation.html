@@ -1,0 +1,20 @@
+{{- with partial "series-context.html" . -}}
+<nav class="series-pagination small" aria-label="{{ i18n "seriesNavigation" }}">
+  {{- with .previous }}
+  <a class="series-previous" href="{{ .RelPermalink }}">
+    <span class="series-nav-label">{{ i18n "seriesPrevious" }}</span>
+    <span class="series-nav-title">{{ partial "series-number.html" . }} — {{ .Title }}</span>
+  </a>
+  {{- else }}
+  <span></span>
+  {{- end }}
+  {{- with .next }}
+  <a class="series-next" href="{{ .RelPermalink }}">
+    <span class="series-nav-label">{{ i18n "seriesNext" }}</span>
+    <span class="series-nav-title">{{ partial "series-number.html" . }} — {{ .Title }}</span>
+  </a>
+  {{- else }}
+  <span></span>
+  {{- end }}
+</nav>
+{{- end -}}

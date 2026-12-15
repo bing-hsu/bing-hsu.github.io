@@ -1,1 +1,10 @@
-{{ define "main" }}<article class="about-page"><header class="page-intro"><p class="eyebrow">{{ i18n "identity" }}</p><h1>{{ .Title }}<span class="accent">.</span></h1></header><div class="prose">{{ .Content }}</div>{{ partial "contact.html" . }}</article>{{ end }}
+{{ define "main" }}
+<article class="about-page">
+  <header>
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{ .Content }}
+  <hr>
+  {{ partial "contact.html" . }}
+</article>
+{{ end }}

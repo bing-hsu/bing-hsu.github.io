@@ -1,0 +1,14 @@
+<ul class="entries">
+  {{- $format := .format }}
+  {{- range .pages }}
+  <li>
+    {{- if .Date.IsZero }}
+    <span></span>
+    {{- else }}
+    <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format $format }}</time>
+    {{- end }}
+    {{- $p := . }}
+    <span><a href="{{ .RelPermalink }}">{{ with .Params.seriesID }}{{ partial "series-number.html" $p }} — {{ end }}{{ .Title }}</a>{{ if .Draft }} <span class="small">({{ i18n "draft" }})</span>{{ end }}</span>
+  </li>
+  {{- end }}
+</ul>

@@ -1,0 +1,14 @@
+<footer class="small">
+  <span>{{ i18n "footer" }}</span>
+  <span class="footer-links" aria-label="{{ i18n "elsewhere" }}">
+    {{- range site.Params.social }}
+    <a href="{{ .url }}">{{ .name }}</a>
+    {{- end }}
+    {{- with site.Params.contact.email }}
+    <a href="mailto:{{ . }}">{{ i18n "email" }}</a>
+    {{- end }}
+    {{- with site.Home.OutputFormats.Get "rss" }}
+    <a href="{{ .RelPermalink }}">{{ i18n "feed" }}</a>
+    {{- end }}
+  </span>
+</footer>

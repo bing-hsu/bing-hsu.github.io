@@ -1,5 +1,0 @@
-{{ define "main" }}
-<section class="page-intro"><p class="eyebrow">{{ i18n "writing" }} / {{ i18n "archive" }}</p><h1>{{ i18n "allWriting" }}<span class="accent">.</span></h1><p>{{ i18n "archiveIntro" }}</p></section>
-<div class="archive-meta"><span class="eyebrow">{{ len .RegularPagesRecursive }} {{ i18n "entries" }}</span><a class="text-link" href="{{ "tags/" | relLangURL }}">{{ i18n "browse" }}</a></div>
-{{ range .RegularPagesRecursive.ByDate.Reverse }}{{ partial "entry.html" . }}{{ else }}{{ partial "empty.html" . }}{{ end }}
-{{ end }}

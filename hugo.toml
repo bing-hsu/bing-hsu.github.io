@@ -1,70 +1,88 @@
 baseURL = 'https://bing-hsu.github.io/'
+theme = 'austere'
 defaultContentLanguage = 'en'
 defaultContentLanguageInSubdir = false
+
+[taxonomies]
+  tag = 'tags'
 
 [languages.en]
   locale = 'en-US'
   label = 'English'
   weight = 1
-  title = 'Bertram — Analytics & Building'
+  title = 'Bertram'
   [languages.en.params]
     description = 'Data analysis, intelligence research, and hands-on engineering. Better questions. Clearer decisions. Useful software.'
+    strapline = 'Analytics & Building'
+  [languages.en.menus]
+    [[languages.en.menus.main]]
+      name = 'About'
+      pageRef = '/about'
+      weight = 10
+    [[languages.en.menus.main]]
+      name = 'Writing'
+      pageRef = '/posts'
+      weight = 20
+    [[languages.en.menus.main]]
+      name = 'Topics'
+      pageRef = '/tags'
+      weight = 30
+    [[languages.en.menus.main]]
+      name = 'Search'
+      pageRef = '/search'
+      weight = 40
 
 [languages.zh]
   locale = 'zh-CN'
   label = '中文'
   weight = 2
   hasCJKLanguage = true
-  title = 'Bertram — Analytics & Building'
+  title = 'Bertram'
   [languages.zh.params]
     description = '以数据分析与情报研究形成判断，以结果导向的工程实践推动行动。问清问题，做出判断，把方案落地。'
+    strapline = 'Analytics & Building'
+  [languages.zh.menus]
+    [[languages.zh.menus.main]]
+      name = '关于我'
+      pageRef = '/about'
+      weight = 10
+    [[languages.zh.menus.main]]
+      name = '文章'
+      pageRef = '/posts'
+      weight = 20
+    [[languages.zh.menus.main]]
+      name = '主题'
+      pageRef = '/tags'
+      weight = 30
+    [[languages.zh.menus.main]]
+      name = '搜索'
+      pageRef = '/search'
+      weight = 40
 
-
-# Presentation is owned by this project; no external theme is required.
 [params]
-  description = "Better questions. Clearer decisions. Useful software."
+  author = 'Bertram'
+  description = 'Better questions. Clearer decisions. Useful software.'
+  strapline = 'Analytics & Building'
+  favicon = '/favicon.svg'
+  siteIcon = 'quill'
   mainSections = ['posts']
 
 [params.contact]
   email = 'bingxug@gmail.com'
 
-# Social Tags
-
 [[params.social]]
-name = "GitHub"
-icon = "github"
-url = "https://github.com/bing-hsu"
-
-# Main menu Items
-# [[menu.main]]
-# name = "About"
-# url = "/about"
-# weight = 1
-
-[[menu.main]]
-name = "Posts"
-url = "/posts"
-weight = 2
-
-[[menu.main]]
-name = "Tags"
-url = "/tags"
-weight = 3
-
-[[menu.main]]
-name = "Search"
-url = "/search/"
-weight = 4
+  name = 'GitHub'
+  icon = 'github'
+  url = 'https://github.com/bing-hsu'
 
 [markup]
-	[markup.goldmark]
-		[markup.goldmark.extensions]
-			[markup.goldmark.extensions.passthrough]
-				enable = true
-				[markup.goldmark.extensions.passthrough.delimiters]
-					block = [['$$', '$$'], ['\\[', '\\]']]
-					inline = [['$', '$'], ['\\(', '\\)']]
-
-[markup.goldmark.renderer]
-# enable html in markdown
-unsafe = true
+  [markup.goldmark]
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['$$', '$$'], ['\\[', '\\]']]
+          inline = [['$', '$'], ['\\(', '\\)']]
+    [markup.goldmark.renderer]
+      # enable html in markdown
+      unsafe = true

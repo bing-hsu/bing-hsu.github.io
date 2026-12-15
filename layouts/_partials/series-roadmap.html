@@ -1,0 +1,24 @@
+{{- $page := . -}}
+{{- with partial "series-context.html" . -}}
+{{- $context := . -}}
+<aside id="series-roadmap" class="series-roadmap" aria-label="{{ i18n "seriesRoadmap" }}">
+  <details{{ if eq (int ($page.Params.seriesOrder | default 0)) 0 }} open{{ end }}>
+    <summary>
+      <span class="series-label small">{{ i18n "seriesLabel" }}</span>
+      <span class="series-title">{{ $page.Params.seriesTitle }}</span>
+      <span class="series-toggle small">{{ i18n "seriesRoadmap" }}</span>
+    </summary>
+    <nav aria-label="{{ i18n "seriesRoadmap" }}">
+      <ol>
+        {{- range .chapters }}
+        <li>{{ partial "series-item.html" (dict "page" . "current" $page) }}
+          {{- with where $context.sections "Params.seriesChapter" .Params.seriesChapter }}
+          <ol>{{ range . }}<li>{{ partial "series-item.html" (dict "page" . "current" $page) }}</li>{{ end }}</ol>
+          {{- end }}
+        </li>
+        {{- end }}
+      </ol>
+    </nav>
+  </details>
+</aside>
+{{- end -}}

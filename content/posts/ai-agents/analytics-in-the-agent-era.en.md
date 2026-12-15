@@ -2,6 +2,8 @@
 title = 'Analytics in the Agent Era: Designing Agent-Ready Deliverables'
 date = '2026-12-16T00:00:00+08:00'
 draft = false
+highlight = true
+highlightOrder = 2
 translationKey = 'analytics-in-the-agent-era'
 tags = ['AI Agents', 'Analytics']
 description = 'When AI agents move from reading reports to driving operational decisions, notebooks and slide decks stop being enough. What makes an analytical deliverable agent-ready—and why structured, verifiable outputs remain necessary no matter how capable models get.'

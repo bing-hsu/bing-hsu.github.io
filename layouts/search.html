@@ -1,8 +1,20 @@
 {{ define "main" }}
-<section class="page-intro"><p class="eyebrow">{{ i18n "find" }}</p><h1>{{ i18n "searchTitle" }}<span class="accent">.</span></h1><p>{{ i18n "searchIntro" }}</p></section>
-<section class="search-panel" data-search-root {{ with .OutputFormats.Get "json" }}data-search-index-url="{{ .RelPermalink }}"{{ end }}>
-<label class="eyebrow" for="search-query">{{ i18n "searchLabel" }}</label><input id="search-query" class="search-input" data-search-input type="search" name="q" autocomplete="off" aria-controls="search-results" aria-describedby="search-help search-status" placeholder="{{ i18n "placeholder" }}"><p id="search-help" class="search-hint">{{ i18n "searchHelp" }}</p><p id="search-status" class="search-status" data-search-status role="status">{{ i18n "loading" }}</p><ul id="search-results" class="search-results" data-search-results></ul>
-{{ $messages := dict "start" (i18n "searchStart") "empty" (i18n "searchEmpty") "error" (i18n "searchError") "unavailable" (i18n "searchUnavailable") "result" (i18n "result") "results" (i18n "results") "section" (i18n "section") }}
-<script type="application/json" data-search-messages>{{ $messages | jsonify | safeJS }}</script>
-</section>{{ if eq .Language.Lang "zh" }}<p><a class="text-link" href="{{ "search/" | relURL }}" lang="en">{{ i18n "englishArchive" }}</a></p>{{ end }}<noscript><p>{{ i18n "noscript" }} <a href="{{ "posts/" | relLangURL }}">{{ i18n "allWriting" }}</a></p></noscript><script defer src="{{ "js/search.js" | relURL }}"></script>
+<section class="search-page">
+  <h1>{{ i18n "searchTitle" }}</h1>
+  <p>{{ i18n "searchIntro" }}</p>
+  <div class="search-panel" data-search-root {{ with .OutputFormats.Get "json" }}data-search-index-url="{{ .RelPermalink }}"{{ end }}>
+    <label class="small search-label" for="search-query">{{ i18n "searchLabel" }}</label>
+    <input id="search-query" class="search-input" data-search-input type="search" name="q" autocomplete="off" aria-controls="search-results" aria-describedby="search-help search-status" placeholder="{{ i18n "placeholder" }}">
+    <p id="search-help" class="small search-hint">{{ i18n "searchHelp" }}</p>
+    <p id="search-status" class="small search-status" data-search-status role="status">{{ i18n "loading" }}</p>
+    <ul id="search-results" class="search-results" data-search-results></ul>
+    {{- $messages := dict "start" (i18n "searchStart") "empty" (i18n "searchEmpty") "error" (i18n "searchError") "unavailable" (i18n "searchUnavailable") "result" (i18n "result") "results" (i18n "results") "section" (i18n "section") -}}
+    <script type="application/json" data-search-messages>{{ $messages | jsonify | safeJS }}</script>
+  </div>
+  {{- if eq .Language.Lang "zh" }}
+  <p class="small"><a href="{{ "search/" | relURL }}" lang="en">{{ i18n "englishArchive" }}</a></p>
+  {{- end }}
+  <noscript><p>{{ i18n "noscript" }} <a href="{{ "posts/" | relLangURL }}">{{ i18n "allWriting" }}</a></p></noscript>
+</section>
+<script defer src="{{ "js/search.js" | relURL }}"></script>
 {{ end }}

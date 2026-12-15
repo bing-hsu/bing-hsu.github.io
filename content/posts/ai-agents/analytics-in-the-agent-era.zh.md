@@ -2,6 +2,8 @@
 title = 'Agent 时代的数据分析：如何设计 Agent-Ready 的分析交付物'
 date = '2026-12-16T00:00:00+08:00'
 draft = false
+highlight = true
+highlightOrder = 2
 translationKey = 'analytics-in-the-agent-era'
 tags = ['AI Agents', '数据分析']
 description = '当 AI Agent 从“阅读报告”走向“驱动业务执行”，Notebook 和 PPT 就不再够用了。本文拆解面向 Agent 的分析交付物（Agent-Ready Deliverables）需要哪些认知层与运行层设计，以及为什么无论模型多强，结构化与可验证性依然不可替代。'
